@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+{% set tone = "bad" if verdict.label == "Likely phishing" else ("warn" if verdict.label == "Suspicious" else "good") %}
+
+<section class="verdict verdict-{{ tone }}">
+  <div class="score">{{ verdict.score }}<span class="out-of">/100</span></div>
+  <div>
+    <h1 class="verdict-label">{{ verdict.label }}</h1>
+    <progress class="meter" max="100" value="{{ verdict.score }}">{{ verdict.score }}</progress>
+    {% if verdict.low_confidence %}
+    <p class="note">Low confidence: this score is close to a boundary, so treat it as a judgment call.</p>
+    {% endif %}
+  </div>
+</section>
+
+<h2 class="section-title">Evidence</h2>
+{% if verdict.findings %}
+<ul class="cards">
+  {% for f in verdict.findings %}
+  <li class="card">
+    <span class="badge">+{{ f.points }}</span>
+    <p class="card-text">{{ f.message }}</p>
+    <span class="card-id">{{ f.check }}</span>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="panel">No red flags found. That does not prove an email is safe, but nothing here looks like phishing.</p>
+{% endif %}
+
+<h2 class="section-title">What Lure read</h2>
+<dl class="facts panel">
+  <dt>From</dt><dd>{{ email.from_name }} &lt;{{ email.from_addr }}&gt;</dd>
+  <dt>Reply-To</dt><dd>{{ email.reply_to_addr or "none" }}</dd>
+  <dt>Return-Path</dt><dd>{{ email.return_path_addr or "none" }}</dd>
+  <dt>Subject</dt><dd>{{ email.subject or "none" }}</dd>
+  <dt>SPF / DKIM / DMARC</dt><dd>{{ email.spf }} / {{ email.dkim }} / {{ email.dmarc }}</dd>
+  <dt>Links</dt>
+  <dd>
+    {% for l in email.links %}
+      <div class="mono">shows <b>{{ l.text }}</b> &rarr; goes to <b>{{ l.domain }}</b></div>
+    {% else %}none{% endfor %}
+  </dd>
+  <dt>Attachments</dt>
+  <dd>
+    {% for a in email.attachments %}
+      <div class="mono">{{ a.filename }} &middot; {{ a.size }} bytes &middot; sha256 {{ a.sha256[:16] }}&hellip;</div>
+    {% else %}none{% endfor %}
+  </dd>
+</dl>
+
+<a class="button-link" href="/">Analyze another email</a>
+{% endblock %}

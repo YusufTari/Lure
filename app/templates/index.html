@@ -1,12 +1,17 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ name }}</title>
-</head>
-<body>
-  <h1>{{ name }}</h1>
-  <p>Phishing triage, coming soon.</p>
-</body>
-</html>
+{% extends "base.html" %}
+{% block content %}
+<h1 class="headline">{{ name }}</h1>
+<p class="lede">Phishing triage, explained. Paste a suspicious email's raw source, or upload the .eml file, and get a verdict with the evidence behind it.</p>
+
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+
+<form class="panel" method="post" action="/analyze" enctype="multipart/form-data">
+  <label for="raw">Raw email source</label>
+  <textarea id="raw" name="raw" rows="12" placeholder="Paste the full email source here, including the headers..."></textarea>
+
+  <label for="file">...or upload an .eml file</label>
+  <input id="file" name="file" type="file" accept=".eml,message/rfc822">
+
+  <button type="submit">Analyze email</button>
+</form>
+{% endblock %}
