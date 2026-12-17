@@ -1,0 +1,18 @@
+Return-Path: <newsletter@example.com>
+Received: from mail.example.com by mx.example.net; Mon, 14 Dec 2026 09:00:00 +0000
+Authentication-Results: mx.example.net; spf=pass smtp.mailfrom=example.com; dkim=pass header.d=example.com; dmarc=pass header.from=example.com
+From: "Example News" <newsletter@example.com>
+To: reader@example.net
+Subject: Your weekly update
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="B2"
+
+--B2
+Content-Type: text/plain; charset="utf-8"
+
+Read more at https://www.example.com/news
+--B2
+Content-Type: text/html; charset="utf-8"
+
+<html><body><p><a href="https://www.example.com/news">Read the news</a></p></body></html>
+--B2--
